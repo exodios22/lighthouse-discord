@@ -2,7 +2,7 @@
  * @name Lighthouse
  * @author Lighthouse
  * @description SimForge-style Discord: deep navy, warm amber accents, floating cards, dashboard headers, chat bubbles, square avatars, server strip on top. Pair with LighthouseSettings.plugin.js for settings, colourways, focus mode, auto-collapsing sidebars and per-server accent colours.
- * @version 5.15.1
+ * @version 5.15.2
  */
 
 /*
@@ -266,13 +266,6 @@ body,
     width: 20px !important;
     height: 20px !important;
     border-radius: 6px !important;
-}
-.title_3zSH5d .title_LnjVAX [class*='text-sm'] {
-    font-family: var(--lh-display-font) !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    color: var(--text-2) !important;
-    letter-spacing: -0.01em;
 }
 /* the plugin's search pill replaces the plain title */
 .title_3zSH5d:has(.lh-titlebar-search) .title_LnjVAX {
@@ -1108,8 +1101,7 @@ body.lh-focus .page_pog62O {
 .oneByOneGridMosaic_idVBIj,
 .oneByOneGridSingle_idVBIj,
 .oneByOneGrid_idVBIj,
-.threeByThreeGrid_idVBIj,
-[class*='mosaicContainer'] [class*='grid'] {
+.threeByThreeGrid_idVBIj {
     gap: 4px !important;
 }
 @container body style(--lh-motion: on) {
@@ -1132,11 +1124,7 @@ body.lh-focus .page_pog62O {
 .user-profile-popout .role_ZsHRs7,
 .user-profile-popout .role_nie4FD,
 .user-profile-popout .role_p3g15p,
-.user-profile-popout .rolePill_8JQJle,
-[class*='userPopout'] .role_88IrSD,
-[class*='userPopout'] .role_ZsHRs7,
-[class*='userPopout'] .role_nie4FD,
-[class*='userPopout'] .role_p3g15p{
+.user-profile-popout .rolePill_8JQJle {
     border-radius: 999px !important;
     background: rgb(var(--lh-tint) / 0.08) !important;
     border: 1px solid rgb(var(--lh-tint) / 0.14) !important;
@@ -1513,16 +1501,6 @@ body.lh-focus .page_pog62O {
 [data-call-tile].speaking_vL9p79{
     box-shadow: 0 0 0 2px var(--lh-2), 0 0 28px -8px var(--lh-2) !important;
 }
-/* call controls float as a pill */
-.callContainer_hbKzX7 [class*='controlSections_'],
-.callContainer_hbKzX7 :is(.videoControls_FJ99sr,.videoControls_ScIiLS,.videoControls_qOjco6) [class*='wrapper_']:has(> [class*='controlSections']) {
-    background: rgb(10 17 29 / 0.82);
-    border: 1px solid rgb(var(--lh-tint) / 0.14);
-    border-radius: 999px;
-    padding: 6px 10px;
-    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.8);
-    backdrop-filter: blur(12px);
-}
 /* speaking ring on people in voice channels in the sidebar */
 :is(.voiceUserContainer_ieJ4Sq,.voiceUserSummary_ysO7Gy,.voiceUser_YUoOxm,.voiceUser_ieJ4Sq,.voiceUsers_2NnKyB,.voiceUsers_7FtMGA,.voiceUsers_9U6LUN) .avatarSpeakingOutline_ieJ4Sq{
     box-shadow: 0 0 0 2px var(--lh-2) !important;
@@ -1613,11 +1591,6 @@ body.lh-focus .page_pog62O {
     border-radius: var(--lh-radius-lg) !important;
     border: 1px solid rgb(var(--lh-tint) / 0.1);
     overflow: hidden;
-}
-.searchResultsWrap_QHVbp3 [class*='searchResult_'] {
-    border-radius: 14px !important;
-    border: 1px solid rgb(var(--lh-tint) / 0.08);
-    background: rgb(var(--lh-tint) / 0.03) !important;
 }
 
 /* ============================================================
