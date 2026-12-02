@@ -2,7 +2,7 @@
  * @name Lighthouse
  * @author Lighthouse
  * @description SimForge-style Discord: deep navy, warm amber accents, floating cards, dashboard headers, chat bubbles, square avatars, server strip on top. Pair with LighthouseSettings.plugin.js for settings, colourways, focus mode, auto-collapsing sidebars and per-server accent colours.
- * @version 5.14.2
+ * @version 5.15.1
  */
 
 /*
@@ -30,7 +30,7 @@ body {
     --lh-motion: on;              /* on | off */
     --lh-compact: off;            /* on | off — tighter messages */
     --lh-code: on;                /* on | off — editor-style code blocks */
-    --lh-a11y: off;               /* on | off — strong focus rings, bigger targets, no motion */
+    --lh-a11y: off;               /* on | off — strong focus rings, bigger targets, no motion (stopping Discord's own motion needs the plugin) */
     --lh-glow: off;               /* on | off — cards glow under the mouse (needs the plugin) */
     --lh-icons: on;               /* on | off — matching line icons on the main buttons */
     --lh-banner-glow: on;         /* on | off — blurred server banner behind the channel list (needs the plugin) */
@@ -1201,11 +1201,10 @@ body.lh-focus .page_pog62O {
     .message_SY_P2T [id^='message-content-'] {
         line-height: 1.65 !important;
     }
-    *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-    }
+    /* perf: the "stop all motion" rule lives in the LighthouseSettings plugin (3.12.1+), which adds it only while
+       this mode is on. Here it had to be tested against every element even with the mode off. Without the
+       plugin, add it to your own overrides in Lighthouse.theme.css:
+       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } */
 }
 
 /* ============================================================

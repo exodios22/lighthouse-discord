@@ -2,7 +2,7 @@
  * @name LighthouseSettings
  * @author Lighthouse
  * @description Settings and features for the Lighthouse theme: colourways (incl. Daylight light mode), command palette, focus mode, server overview card, unread pill, auto-collapsing sidebars, per-server / per-channel / time-of-day accents, hover glow, settings profiles and accessibility mode. Needs the Lighthouse theme enabled.
- * @version 3.11.0
+ * @version 3.12.1
  */
 
 const COLOURWAYS = {
@@ -418,7 +418,13 @@ module.exports = class LighthouseSettings {
         };
 
         // html:root / html body outrank the theme's :root / body, so these win regardless of load order
-        return declare("html:root", root) + declare("html body", body);
+        // accessibility mode stops all motion. The rule only exists while the mode is on: in the theme it had to be
+        // tested against every element all the time, which was its single biggest style cost
+        const still = s.a11y
+            ? "*, *::before, *::after {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n}\n"
+            : "";
+
+        return declare("html:root", root) + declare("html body", body) + still;
     }
 
     apply() {
