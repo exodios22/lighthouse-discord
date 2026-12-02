@@ -2,7 +2,7 @@
  * @name Lighthouse
  * @author Lighthouse
  * @description SimForge-style Discord: deep navy, warm amber accents, floating cards, dashboard headers, chat bubbles, square avatars, server strip on top. Pair with LighthouseSettings.plugin.js for settings, colourways, focus mode, auto-collapsing sidebars and per-server accent colours.
- * @version 5.14.1
+ * @version 5.14.2
  */
 
 /*
@@ -201,29 +201,6 @@ body,
 .bar_3zSH5d {
     align-items: center;
 }
-/* back / forward as one pill */
-.bar_3zSH5d .backForwardButtons_nS9Yqn {
-    display: flex;
-    gap: 2px;
-    padding: 3px;
-    margin-left: 8px;
-    border-radius: 999px;
-    background: rgb(var(--lh-tint) / 0.06);
-    border: 1px solid rgb(var(--lh-tint) / 0.1);
-}
-.bar_3zSH5d .backForwardButtons_nS9Yqn > * {
-    width: 26px;
-    height: 26px;
-    border-radius: 999px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.15s ease, color 0.15s ease;
-}
-.bar_3zSH5d .backForwardButtons_nS9Yqn > *:hover {
-    background: rgb(var(--lh-tint) / 0.12) !important;
-}
-
 /* the back / forward arrows make way for the Lighthouse mark: a glowing accent dot and the name */
 .bar_3zSH5d .backForwardButtons_nS9Yqn {
     display: none !important;
@@ -406,7 +383,8 @@ body,
 
 /* channel category headings as small caps, like SimForge's section labels */
 :is(.containerDefault_Wx6SnQ,.containerDefault_yOdhm_) :is(.mainContent_EkmWN_,.mainContent_Mel1Ue,.mainContent_OQEDys,.mainContent_fknPy8,.mainContent_yOdhm_) h3,
-:is(.containerDefault_Wx6SnQ,.containerDefault_yOdhm_) [class*='name_'][class*='overflow'] {
+.containerDefault_Wx6SnQ [class*='name_'][class*='overflow'],
+.containerDefault_yOdhm_ [class*='name_'][class*='overflow'] {
     letter-spacing: 0.06em;
 }
 
@@ -641,9 +619,11 @@ foreignObject[mask*='svg-mask-avatar'] > div,
 [class*='wrapper_'][role='img'] > svg:is(.mask_3s6r26,.mask_4I8LkS,.mask_4cZzdX,.mask_PlwcO5,.mask_WScet3,.mask_XpIUHy,.mask_dcNks8,.mask_jdr5pz) > foreignObject > div {
     border-radius: var(--lh-avatar-radius) !important;
 }
-img[class*='avatar']:not([class*='Decoration']):not([class*='decoration']),
+/* perf: the doubled :is() changes nothing about what matches; it only makes the browser file this rule under
+   "img" instead of testing it against every element that has a class */
+img:is([class*='avatar'], [class*='avatar']):not([class*='Decoration']):not([class*='decoration']),
 :is(.voiceUserContainer_ieJ4Sq,.voiceUserSummary_ysO7Gy,.voiceUser_YUoOxm,.voiceUser_ieJ4Sq,.voiceUsers_2NnKyB,.voiceUsers_7FtMGA,.voiceUsers_9U6LUN) [class*='avatar'],
-.replyAvatar_2i8Bfm{
+.replyAvatar_2i8Bfm {
     border-radius: var(--lh-avatar-radius) !important;
 }
 
@@ -721,7 +701,8 @@ img[class*='avatar']:not([class*='Decoration']):not([class*='decoration']),
 @container body style(--lh-server-bar: top) {
     @container body style(--lh-topbar: onebar) {
         /* the strip ends about halfway across here, so let an open folder's tray run on to the window's edge */
-        .guilds_pog62O .folderGroup_RTMSuZ.isExpanded_RTMSuZ > :is([id^='folder-items-'], ul[role='group']) {
+        .guilds_pog62O .folderGroup_RTMSuZ.isExpanded_RTMSuZ > [id^='folder-items-'],
+        .guilds_pog62O .folderGroup_RTMSuZ.isExpanded_RTMSuZ > ul[role='group'] {
             bottom: calc((50vw + 200px - 24px) * -1) !important;
         }
         /* icons are sized, not scaled (scaling resampled them and looked soft); the bar is as tall as the strip */
@@ -759,7 +740,8 @@ img[class*='avatar']:not([class*='Decoration']):not([class*='decoration']),
     }
     @container body style(--lh-topbar: beacon) {
         /* the strip ends about halfway across here, so let an open folder's tray run on to the window's edge */
-        .guilds_pog62O .folderGroup_RTMSuZ.isExpanded_RTMSuZ > :is([id^='folder-items-'], ul[role='group']) {
+        .guilds_pog62O .folderGroup_RTMSuZ.isExpanded_RTMSuZ > [id^='folder-items-'],
+        .guilds_pog62O .folderGroup_RTMSuZ.isExpanded_RTMSuZ > ul[role='group'] {
             bottom: calc((50vw + 220px - 24px) * -1) !important;
         }
         #app-mount {
@@ -875,7 +857,8 @@ img[class*='avatar']:not([class*='Decoration']):not([class*='decoration']),
     }
     /* Discord builds the tray as a "stack" too, and the rule above that lets stacks overflow while a folder is
        open outranks the tray's own overflow; this one outranks it back so a long tray scrolls */
-    .guilds_pog62O:has(.folderGroup_RTMSuZ.isExpanded_RTMSuZ) .folderGroup_RTMSuZ.isExpanded_RTMSuZ > :is([id^='folder-items-'], ul[role='group']) {
+    .guilds_pog62O:has(.folderGroup_RTMSuZ.isExpanded_RTMSuZ) .folderGroup_RTMSuZ.isExpanded_RTMSuZ > [id^='folder-items-'],
+    .guilds_pog62O:has(.folderGroup_RTMSuZ.isExpanded_RTMSuZ) .folderGroup_RTMSuZ.isExpanded_RTMSuZ > ul[role='group'] {
         overflow: hidden auto !important;
     }
     /* the folder's own background stripe is no longer needed */
@@ -1159,8 +1142,7 @@ body.lh-focus .page_pog62O {
     border: 1px solid rgb(var(--lh-tint) / 0.14) !important;
     padding-inline: 8px 10px !important;
 }
-.user-profile-popout [class*='roleCircle'],
-.user-profile-popout [class*='roleDot'] {
+.user-profile-popout :is([class*='roleCircle'], [class*='roleDot']) {
     border-radius: 999px !important;
 }
 
@@ -1304,7 +1286,7 @@ body.lh-focus .page_pog62O {
    DIALOGS, MENUS, TOOLTIPS, PICKERS
    ============================================================ */
 /* dialogs */
-[role='dialog'][class*='root_'],
+[class*='root_'][role='dialog'],
 .modal__F9ieB,
 .container_dvN-MP {
     border-radius: 20px !important;
@@ -1329,11 +1311,11 @@ body.lh-focus .page_pog62O {
     margin: 1px 0;
     transition: background 0.12s ease, color 0.12s ease;
 }
-.menu_M3qk4j [role^='menuitem'][class*='focused'] {
+.menu_M3qk4j [class*='focused'][role^='menuitem'] {
     background: var(--lh-2) !important;
     color: var(--text-0) !important;
 }
-.menu_M3qk4j [role^='menuitem'][class*='focused'] * {
+.menu_M3qk4j [class*='focused'][role^='menuitem'] * {
     color: var(--text-0) !important;
 }
 .menu_M3qk4j [role^='menuitem'].colorDanger_Q02kKo[class*='focused']{
@@ -1361,9 +1343,25 @@ body.lh-focus .page_pog62O {
 }
 
 /* emoji / GIF / sticker picker */
-:is(.contentWrapper_2Zx6d1,.contentWrapper_58b0l2,.contentWrapper_I5zE-O,.contentWrapper_ZTJWQo,.contentWrapper_aKCmn8,.contentWrapper_dyDYQj,.contentWrapper_jdr5pz,.contentWrapper_sIRx9p,.contentWrapper_v5eeZH):has(> nav [id$='-picker-tab']),
-:is(.positionContainer_58b0l2,.positionContainer_9vACiA,.positionContainer_dyDYQj) :is(.contentWrapper_2Zx6d1,.contentWrapper_58b0l2,.contentWrapper_I5zE-O,.contentWrapper_ZTJWQo,.contentWrapper_aKCmn8,.contentWrapper_dyDYQj,.contentWrapper_jdr5pz,.contentWrapper_sIRx9p,.contentWrapper_v5eeZH),
-:is(.drawerSizingWrapper_58b0l2,.drawerSizingWrapper_dyDYQj) :is(.contentWrapper_2Zx6d1,.contentWrapper_58b0l2,.contentWrapper_I5zE-O,.contentWrapper_ZTJWQo,.contentWrapper_aKCmn8,.contentWrapper_dyDYQj,.contentWrapper_jdr5pz,.contentWrapper_sIRx9p,.contentWrapper_v5eeZH) {
+/* perf: written out as plain class lists; an :is() list here is tested against every element on the page */
+.contentWrapper_2Zx6d1:has(> nav [id$='-picker-tab']), .contentWrapper_58b0l2:has(> nav [id$='-picker-tab']), .contentWrapper_I5zE-O:has(> nav [id$='-picker-tab']),
+.contentWrapper_ZTJWQo:has(> nav [id$='-picker-tab']), .contentWrapper_aKCmn8:has(> nav [id$='-picker-tab']), .contentWrapper_dyDYQj:has(> nav [id$='-picker-tab']),
+.contentWrapper_jdr5pz:has(> nav [id$='-picker-tab']), .contentWrapper_sIRx9p:has(> nav [id$='-picker-tab']), .contentWrapper_v5eeZH:has(> nav [id$='-picker-tab']),
+.positionContainer_58b0l2 .contentWrapper_2Zx6d1, .positionContainer_58b0l2 .contentWrapper_58b0l2, .positionContainer_58b0l2 .contentWrapper_I5zE-O,
+.positionContainer_58b0l2 .contentWrapper_ZTJWQo, .positionContainer_58b0l2 .contentWrapper_aKCmn8, .positionContainer_58b0l2 .contentWrapper_dyDYQj,
+.positionContainer_58b0l2 .contentWrapper_jdr5pz, .positionContainer_58b0l2 .contentWrapper_sIRx9p, .positionContainer_58b0l2 .contentWrapper_v5eeZH,
+.positionContainer_9vACiA .contentWrapper_2Zx6d1, .positionContainer_9vACiA .contentWrapper_58b0l2, .positionContainer_9vACiA .contentWrapper_I5zE-O,
+.positionContainer_9vACiA .contentWrapper_ZTJWQo, .positionContainer_9vACiA .contentWrapper_aKCmn8, .positionContainer_9vACiA .contentWrapper_dyDYQj,
+.positionContainer_9vACiA .contentWrapper_jdr5pz, .positionContainer_9vACiA .contentWrapper_sIRx9p, .positionContainer_9vACiA .contentWrapper_v5eeZH,
+.positionContainer_dyDYQj .contentWrapper_2Zx6d1, .positionContainer_dyDYQj .contentWrapper_58b0l2, .positionContainer_dyDYQj .contentWrapper_I5zE-O,
+.positionContainer_dyDYQj .contentWrapper_ZTJWQo, .positionContainer_dyDYQj .contentWrapper_aKCmn8, .positionContainer_dyDYQj .contentWrapper_dyDYQj,
+.positionContainer_dyDYQj .contentWrapper_jdr5pz, .positionContainer_dyDYQj .contentWrapper_sIRx9p, .positionContainer_dyDYQj .contentWrapper_v5eeZH,
+.drawerSizingWrapper_58b0l2 .contentWrapper_2Zx6d1, .drawerSizingWrapper_58b0l2 .contentWrapper_58b0l2, .drawerSizingWrapper_58b0l2 .contentWrapper_I5zE-O,
+.drawerSizingWrapper_58b0l2 .contentWrapper_ZTJWQo, .drawerSizingWrapper_58b0l2 .contentWrapper_aKCmn8, .drawerSizingWrapper_58b0l2 .contentWrapper_dyDYQj,
+.drawerSizingWrapper_58b0l2 .contentWrapper_jdr5pz, .drawerSizingWrapper_58b0l2 .contentWrapper_sIRx9p, .drawerSizingWrapper_58b0l2 .contentWrapper_v5eeZH,
+.drawerSizingWrapper_dyDYQj .contentWrapper_2Zx6d1, .drawerSizingWrapper_dyDYQj .contentWrapper_58b0l2, .drawerSizingWrapper_dyDYQj .contentWrapper_I5zE-O,
+.drawerSizingWrapper_dyDYQj .contentWrapper_ZTJWQo, .drawerSizingWrapper_dyDYQj .contentWrapper_aKCmn8, .drawerSizingWrapper_dyDYQj .contentWrapper_dyDYQj,
+.drawerSizingWrapper_dyDYQj .contentWrapper_jdr5pz, .drawerSizingWrapper_dyDYQj .contentWrapper_sIRx9p, .drawerSizingWrapper_dyDYQj .contentWrapper_v5eeZH {
     background: var(--lh-raised) !important;
     border-radius: 18px !important;
 }
@@ -1487,7 +1485,8 @@ body.lh-focus .page_pog62O {
 }
 [data-call-tile],
 [data-call-tile] .tileChild_7NOr2f,
-:is(.tileSizer_aPe7vI,.tileSizer_coTPKH) > [class*='wrapper_'] {
+.tileSizer_aPe7vI > [class*='wrapper_'],
+.tileSizer_coTPKH > [class*='wrapper_'] {
     border-radius: 16px !important;
     overflow: hidden;
 }
@@ -1726,22 +1725,12 @@ body.lh-focus .page_pog62O {
         mask: var(--lh-i-apps) center / 100% 100% no-repeat;
         background-color: currentColor;
     }
+    /* perf: grouped by where the button lives, so 5 selectors are tested per element instead of 16 */
     [aria-label='Inbox' i] svg > *,
     [aria-label='Help' i] svg > *,
-    .subtitleContainer_z_gUBg [aria-label='Threads' i] svg > *,
-    .subtitleContainer_z_gUBg [aria-label*='Notification' i] svg > *,
-    .subtitleContainer_z_gUBg [aria-label*='Pinned' i] svg > *,
-    .subtitleContainer_z_gUBg [aria-label*='Member List' i] svg > *,
-    .panels_pog62O [aria-label='Mute' i] svg > *,
-    .panels_pog62O [aria-label='Unmute' i] svg > *,
-    .panels_pog62O [aria-label='Deafen' i] svg > *,
-    .panels_pog62O [aria-label='Undeafen' i] svg > *,
-    .panels_pog62O [aria-label='User Settings' i] svg > *,
-    .channelTextArea_z_gUBg [aria-label*='upload' i] svg > *,
-    .channelTextArea_z_gUBg [aria-label*='GIF' i] svg > *,
-    .channelTextArea_z_gUBg [aria-label*='sticker' i] svg > *,
-    .channelTextArea_z_gUBg [aria-label*='gift' i] svg > *,
-    .channelTextArea_z_gUBg [aria-label='Apps' i] svg > * {
+    .subtitleContainer_z_gUBg :is([aria-label='Threads' i], [aria-label*='Notification' i], [aria-label*='Pinned' i], [aria-label*='Member List' i]) svg > *,
+    .panels_pog62O :is([aria-label='Mute' i], [aria-label='Unmute' i], [aria-label='Deafen' i], [aria-label='Undeafen' i], [aria-label='User Settings' i]) svg > *,
+    .channelTextArea_z_gUBg :is([aria-label*='upload' i], [aria-label*='GIF' i], [aria-label*='sticker' i], [aria-label*='gift' i], [aria-label='Apps' i]) svg > * {
         opacity: 0 !important;
     }
 }
